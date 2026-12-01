@@ -1,10 +1,9 @@
 import React from "react";
 import Container from "react-bootstrap/Container";
-import Typist from 'react-typist-component';
 import { Jumbotron } from "./migration";
 
 const MainBody = React.forwardRef(
-  ({ gradient, title, message, icons }, ref) => {
+  ({ gradient, title, role, tagline, photo, links }, ref) => {
     return (
       <Jumbotron
         fluid
@@ -17,34 +16,31 @@ const MainBody = React.forwardRef(
       >
         <div id="stars"></div>
         <Container className="text-center">
-          <h1 ref={ref} className="display-3">
+          <h1 ref={ref} className="display-3 mb-2">
             {title}
           </h1>
-          <Typist>
-            <div className="lead typist">
-              {message}
-            </div>
-          </Typist>
-          <div className="p-5">
-            {icons.map((icon, index) => (
-              <a
-                key={`social-icon-${index}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                href={icon.url}
-                aria-label={`My ${icon.image.split("-")[1]}`}
-              >
-                <i className={`fab ${icon.image}  fa-3x socialicons`} />
-              </a>
-            ))}
+          <p className="lead mb-1">{role}</p>
+          <p className="mb-0">{tagline}</p>
+          <img className="hero-photo" src={photo} alt={title} />
+          <div className="hero-links">
+            {links.map((link) => {
+              const external = link.url.startsWith("http");
+              return (
+                <a
+                  key={link.label}
+                  className="hero-link"
+                  href={link.url}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                >
+                  <i className={`${link.icon} me-2`} aria-hidden="true" />
+                  {link.label}
+                </a>
+              );
+            })}
           </div>
-          <a
-            className="btn btn-outline-light btn-lg "
-            href="#aboutme"
-            role="button"
-            aria-label="Learn more about me"
-          >
-            About me
+          <a className="hero-more" href="#aboutme">
+            Дальше
           </a>
         </Container>
       </Jumbotron>

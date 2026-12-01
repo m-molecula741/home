@@ -3,130 +3,241 @@ const navBar = {
   show: true,
 };
 
+// Ссылки с первого экрана и из блока контактов.
+// Телефон на сайт не выводим.
+const links = [
+  {
+    label: "Telegram",
+    url: "https://t.me/m_molecula",
+    icon: "fab fa-telegram",
+  },
+  {
+    label: "GitHub",
+    url: "https://github.com/m-molecula741",
+    icon: "fab fa-github",
+  },
+  {
+    label: "Почта",
+    url: "mailto:akashi_seidjuro547@mail.ru",
+    icon: "fas fa-envelope",
+  },
+];
+
 // Main Body SECTION
 const mainBody = {
   gradientColors: "#4484ce, #1ad7c0, #ff9b11, #9b59b6, #ff7f7f, #ecf0f1",
   firstName: "Магомедали",
   middleName: "",
   lastName: "Магомедов",
-  message: " Я middle python backend developer. Приветствую на своей онлайн-визитке! ",
-  icons: [
-    {
-      image: "fa-github",
-      url: "https://github.com/m-molecula741",
-    },
-    {
-      image: "fa-instagram",
-      url: "https://www.instagram.com/m_molecula?igsh=OXBscWtlbnA0YnQ5&utm_source=qr",
-    },
-    {
-      image: "fa-telegram",
-      url: "https://t.me/m_molecula",
-    },
-  ],
+  role: "Python backend developer",
+  tagline: "5+ лет коммерческого опыта · Москва",
+  // Фото на первом экране. Чтобы сменить — положи новый файл сюда же, с тем же именем.
+  photo: require("../editable-stuff/maga.jpg"),
+  links,
 };
 
 // ABOUT SECTION
-
-
 const about = {
   show: true,
-  heading: "About me",
-  imageLink: require("../editable-stuff/maga.jpg"),
-  imageSize: 375,
-  message:
-    "Меня зовут Магомедали Магомедов. Я выпускник МАИ 2022 года по специальности 'Программная инженерия'. Также в настоящее время я обучаюсь на направлении highload в МАИ. Я имею более 2,5 лет опыта работы в качестве python backend разработчика. За это время я участвовал в проектах различной сложности, занимаясь разработкой серверной части приложений с использованием Python и других связанных технологий. Мне нравится решать сложные задачи и применять передовые технологии для создания эффективных и надежных решений. ",
-  resume: "https://docs.google.com/document/d/1ojTLWStgRUsgrAFO2hoVqsUoHLfBsc5m683b3Id0UPQ/edit?usp=sharing",
+  heading: "Обо мне",
+  paragraphs: [
+    "Python Backend Developer с 5+ годами коммерческой разработки на FastAPI и Django. Проектирую и сопровождаю REST API, асинхронные пайплайны и сервисы с PostgreSQL, Redis, Kafka и RabbitMQ.",
+    "Есть опыт вывода MVP в production, миграции legacy на FastAPI, оптимизации SQL и аналитики в ClickHouse, применения CQRS и Clean Architecture. Участвую в system design, code review и менторинге junior-разработчиков.",
+  ],
+  facts: [
+    { label: "Город", value: "Москва, м. Войковская" },
+    { label: "Формат", value: "удалённо, офис или гибрид" },
+    { label: "Занятость", value: "полная, частичная, проектная" },
+    { label: "Переезд", value: "нет, командировки — да" },
+    { label: "Языки", value: "русский — родной, английский — B1" },
+  ],
 };
 
-// PROJECTS SECTION
+// Последние репозитории подтягиваются с GitHub по дате обновления.
 const repos = {
   show: true,
-  heading: "Recent Projects",
+  heading: "Последние репозитории",
   gitHubUsername: "m-molecula741",
   reposLength: 4,
   specificRepos: [],
 };
 
-// Leadership SECTION
 const leadership = {
   show: false,
   heading: "Leadership",
-  message:
-    "",
-  images: [
-    { 
-      img: require("../editable-stuff/maga.jpg"), 
-      label: "First slide label", 
-      paragraph: "" 
-    },
-    { 
-      img: require("../editable-stuff/maga.jpg"), 
-      label: "Second slide label", 
-      paragraph: "" 
-    },
-  ],
+  message: "",
+  images: [],
   imageSize: {
-    width:"615",
-    height:"450"
-  }
-};
-
-// SKILLS SECTION
-const skills = {
-  show: true,
-  heading: "Skills",
-  hardSkills: [
-    { name: "Python", value: 95 },
-    { name: "FastAPI", value: 90 },
-    { name: "SQL", value: 85 },
-    { name: "SQLAlchemy", value: 85 },
-    { name: "Redis", value: 98 },
-    { name: "RabbitMQ", value: 75 },
-    { name: "Docker | Docker-compose", value: 85 },
-    { name: "Unix", value: 80 },
-  ],
-  softSkills: [
-    { name: "Goal-Oriented", value: 85 },
-    { name: "Сommunication", value: 90 },
-    { name: "Positivity", value: 75 },
-    { name: "Adaptability", value: 85 },
-    { name: "Problem Solving", value: 75 },
-    { name: "Empathy", value: 90 },
-    { name: "Organization", value: 80 },
-    { name: "Creativity", value: 90 },
-  ],
-};
-
-// GET IN TOUCH SECTION
-const getInTouch = {
-  show: true,
-  heading: "Контакты",
-  message:
-    "Если вы хотите связаться со мной по деловому предложению можете написать на почту, либо перейти по ссылке из главной секции на одну из социальных сетей",
-  email: "magaali.741@gmail.com",
+    width: "615",
+    height: "450",
+  },
 };
 
 const experiences = {
-  show: false,
-  heading: "Experiences",
+  show: true,
+  heading: "Опыт работы",
+  summary: "5 лет 2 месяца",
   data: [
     {
-      role: 'Software Engineer',// Here Add Company Name
-      companylogo: require('../assets/img/dell.png'),
-      date: 'January 2024 – Present',
+      role: "Python-разработчик",
+      company: 'ООО «НСК»',
+      companyUrl: "https://nsc.media",
+      place: "Москва",
+      date: "Апрель 2023 — Август 2026",
+      duration: "3 года 5 месяцев",
+      stack:
+        "Python, FastAPI, PostgreSQL, Redis, SQLAlchemy, ClickHouse, Kafka, Docker, pytest",
+      points: [
+        "Разработал backend MVP e-commerce платформы для проверки продуктовых гипотез: API личного кабинета, управление карточками товаров и избранным. Участвовал в проектировании бизнес-логики и структуры приложения.",
+        "Провёл рефакторинг legacy-сервиса по Clean Architecture: domain, API и данные разведены. Срок типовой фичи в этом сервисе сократился примерно с 5 дней до 3.",
+        "Оптимизировал PostgreSQL по EXPLAIN ANALYZE: индексы и планы. Критичные запросы по карточкам и отчётам ускорил с ~900 мс до ~180 мс.",
+        "Собрал аналитику на ClickHouse. Тяжёлые отчёты ушли с PostgreSQL: формирование типового дашборда с ~8 с до ~1.5 с.",
+        "Участвовал во внедрении CQRS. Пропускная способность read-контура выросла примерно в 2 раза, с ~400 до ~800 RPS на ключевом API.",
+        "Проводил code review, помогал младшим разработчикам, участвовал в обсуждении архитектурных решений и внедрении единых инженерных практик.",
+        "Декомпозировал функциональные требования на технические задачи, оценивал трудозатраты и участвовал в планировании разработки.",
+      ],
     },
     {
-      role: 'Backend Developer',
-      companylogo: require('../assets/img/boeing.png'),
-      date: 'May 2017 – May 2018',
+      role: "Python backend developer",
+      company: 'ООО «Айготта»',
+      place: "Москва",
+      date: "Сентябрь 2022 — Апрель 2023",
+      duration: "8 месяцев",
+      stack:
+        "Python, Django, DRF, PostgreSQL, Redis, SQLAlchemy, ClickHouse, RabbitMQ, Docker, pytest",
+      points: [
+        "Участвовал в разработке WMS-системы: сервис авторизации, модуль сборки заказов и бизнес-логика расчёта скидок.",
+        "Перенёс legacy с Django/DRF на FastAPI и asyncio, контракты API сохранил. p95 горячих ручек снизил примерно с 600 мс до 200 мс.",
+        "Оптимизировал SQL-запросы и работу с базой, разбирал узкие места по EXPLAIN ANALYZE.",
+        "Написал unit- и integration-тесты на pytest. Покрытие legacy выросло на 15 п.п., с 70% до 85%.",
+        "Собрал воркеры на RabbitMQ. Повтор при ошибках внешних систем убрал примерно 90% ручных перезапусков интеграций.",
+        "Подготовил техническую документацию API и интеграционные инструкции для внешних пользователей сервисов.",
+      ],
     },
-  ]
-}
+    {
+      role: "Python backend developer",
+      company: "Gurtam",
+      companyUrl: "https://gurtam.com",
+      date: "Июль 2021 — Август 2022",
+      duration: "1 год 2 месяца",
+      stack: "Python, PostgreSQL, Django, pytest, Docker",
+      points: [
+        "Разработал сервис оценки технического состояния оборудования и прогнозирования отказов с использованием вероятностных моделей. По результатам тестирования относительная ошибка прогноза составила 2%.",
+        "Участвовал в оптимизации алгоритмов построения маршрутов. Реализовал приближённый алгоритм задачи коммивояжёра, расходы на топливо сократились на 8%.",
+        "Разрабатывал автоматизированные тесты для backend-сервисов. Покрытие трёх сервисов выросло с 83% до 89%.",
+        "Готовил техническую документацию и описание API для интеграции сервисов.",
+      ],
+    },
+  ],
+};
 
-// Blog SECTION
-// const blog = {
-//   show: false,
-// };
+const education = {
+  show: true,
+  heading: "Образование",
+  items: [
+    {
+      school:
+        "Московский авиационный институт (национальный исследовательский университет)",
+      place: "Москва",
+      year: "2024",
+      degree: "Магистр",
+      faculty:
+        "Институт «Системы управления, информатика и электроэнергетика»",
+      program: "Проектирование высоконагруженных интернет сервисов",
+    },
+    {
+      school:
+        "Московский авиационный институт (национальный исследовательский университет)",
+      place: "Москва",
+      year: "2022",
+      degree: "Бакалавр",
+      faculty: "Системы управления, информатика и электроэнергетика",
+      program: "Программная инженерия",
+    },
+  ],
+  courses: [
+    {
+      title: "Архитектура информационных систем",
+      place: "AVITO TECH",
+      year: "2023",
+    },
+    {
+      title: "Архитектура высоконагруженных систем",
+      place: "МТС",
+      year: "2023",
+    },
+    {
+      title: "Паттерны и практики написания кода",
+      place: "AVITO",
+      year: "2023",
+    },
+    {
+      title: "Менеджмент в IT",
+      place: "Леруа Мерлен",
+      year: "2023",
+    },
+  ],
+};
 
-export { navBar, mainBody, about, repos, skills, leadership, getInTouch, experiences };
+const skills = {
+  show: true,
+  heading: "Навыки",
+  groups: [
+    {
+      title: "Язык и фреймворки",
+      items: [
+        "Python",
+        "FastAPI",
+        "Django",
+        "Django REST Framework",
+        "SQLAlchemy",
+        "Asyncio",
+        "ООП",
+        "Алгоритмы и структуры данных",
+      ],
+    },
+    {
+      title: "Данные",
+      items: [
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "ClickHouse",
+        "Redis",
+        "MongoDB",
+        "NoSQL",
+      ],
+    },
+    {
+      title: "Очереди и интеграции",
+      items: ["Apache Kafka", "RabbitMQ", "Celery", "gRPC", "Airflow"],
+    },
+    {
+      title: "Инфраструктура",
+      items: ["Docker", "Kubernetes", "Linux", "Git", "CI/CD", "Poetry"],
+    },
+    {
+      title: "Тесты и наблюдаемость",
+      items: ["Pytest", "Unit-тесты", "Prometheus", "Grafana"],
+    },
+  ],
+};
+
+const getInTouch = {
+  show: true,
+  heading: "Контакты",
+  message: "Написать можно в Telegram или на почту.",
+  email: "akashi_seidjuro547@mail.ru",
+};
+
+export {
+  navBar,
+  mainBody,
+  about,
+  repos,
+  skills,
+  leadership,
+  getInTouch,
+  experiences,
+  education,
+};

@@ -8,7 +8,8 @@ import {
   leadership,
   skills,
   getInTouch,
-  experiences
+  experiences,
+  education,
 } from "./editable-stuff/config.js";
 import MainBody from "./components/home/MainBody";
 import AboutMe from "./components/home/AboutMe";
@@ -22,24 +23,25 @@ import GetInTouch from "./components/home/GetInTouch.jsx";
 import Leadership from "./components/home/Leadership.jsx";
 
 import Experience from "./components/home/Experience";
+import Education from "./components/home/Education";
 
 const Home = React.forwardRef((props, ref) => {
   return (
     <>
       <MainBody
         gradient={mainBody.gradientColors}
-        title={`${mainBody.firstName} ${mainBody.middleName} ${mainBody.lastName}`}
-        message={mainBody.message}
-        icons={mainBody.icons}
+        title={`${mainBody.firstName} ${mainBody.middleName} ${mainBody.lastName}`.replace(/\s+/g, " ").trim()}
+        role={mainBody.role}
+        tagline={mainBody.tagline}
+        photo={mainBody.photo}
+        links={mainBody.links}
         ref={ref}
       />
       {about.show && (
         <AboutMe
           heading={about.heading}
-          message={about.message}
-          link={about.imageLink}
-          imgSize={about.imageSize}
-          resume={about.resume}
+          paragraphs={about.paragraphs}
+          facts={about.facts}
         />
       )}
       {
@@ -47,14 +49,6 @@ const Home = React.forwardRef((props, ref) => {
           <Experience experiences={experiences}/>
         )
       }
-      {repos.show && (
-        <Project
-          heading={repos.heading}
-          username={repos.gitHubUsername}
-          length={repos.reposLength}
-          specfic={repos.specificRepos}
-        />
-      )}
       {leadership.show && (
         <Leadership
           heading={leadership.heading}
@@ -63,11 +57,22 @@ const Home = React.forwardRef((props, ref) => {
           imageSize={leadership.imageSize}
         />
       )}
+      {education.show && (
+        <Education
+          heading={education.heading}
+          items={education.items}
+          courses={education.courses}
+        />
+      )}
       {skills.show && (
-        <Skills
-          heading={skills.heading}
-          hardSkills={skills.hardSkills}
-          softSkills={skills.softSkills}
+        <Skills heading={skills.heading} groups={skills.groups} />
+      )}
+      {repos.show && (
+        <Project
+          heading={repos.heading}
+          username={repos.gitHubUsername}
+          length={repos.reposLength}
+          specfic={repos.specificRepos}
         />
       )}
       
@@ -92,6 +97,7 @@ const App = () => {
             heading={getInTouch.heading}
             message={getInTouch.message}
             email={getInTouch.email}
+            links={mainBody.links}
           />
         )}
       </Footer>

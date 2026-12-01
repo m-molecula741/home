@@ -1,30 +1,17 @@
-import React from 'react';
+import React from "react";
 import ExperienceCard from "./ExperienceCard";
-import { Jumbotron } from './migration';
-import {
-  Container,
-  Row,
-} from "react-bootstrap";
+import { Jumbotron } from "./migration";
 
 const Experience = ({ experiences }) => {
   return (
-    <section className="section">
-      <Container>
-        <Jumbotron className="bg-white">
-          <h2 className="display-4 mb-5 text-center">
-            {experiences.heading}
-          </h2>
-          <Row>
-            {
-              experiences.data.map((data, index) => {
-                return <ExperienceCard key={index} data={data} />
-              })
-            }
-          </Row>
-        </Jumbotron>
-      </Container>
-    </section>
+    <Jumbotron id="experience" className="m-0">
+      <h2 className="display-4 mb-2 text-center">{experiences.heading}</h2>
+      <p className="lead text-center text-muted mb-5">{experiences.summary}</p>
+      {experiences.data.map((data) => (
+        <ExperienceCard key={data.company} data={data} />
+      ))}
+    </Jumbotron>
   );
-}
+};
 
 export default Experience;

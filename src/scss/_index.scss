@@ -129,3 +129,131 @@ code {
     animation: progress 1.5s ease-in-out forwards;
   }
 }
+
+.hero-photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  margin: 1.75rem auto 0;
+  display: block;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+
+.hero-link {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  text-decoration: none;
+  background: rgba(0, 0, 0, 0.12);
+
+  &:hover {
+    color: #1b1b1b;
+    background: #fff;
+    text-decoration: none;
+  }
+}
+
+.hero-more {
+  display: inline-block;
+  margin-top: 1.6rem;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.about-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.about-fact {
+  background: #f4f6f8;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  min-width: 180px;
+  flex: 1 1 180px;
+}
+
+.about-fact__label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6c757d;
+  margin-bottom: 0.2rem;
+}
+
+.experience-card,
+.education-card {
+  text-align: left;
+  border-bottom: 1px solid #e6e6e6;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+
+  &:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+.experience-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.experience-card__date {
+  text-align: right;
+
+  @media (max-width: 576px) {
+    text-align: left;
+  }
+}
+
+.experience-card__list {
+  padding-left: 1.2rem;
+  margin-bottom: 0.5rem;
+
+  li + li {
+    margin-top: 0.45rem;
+  }
+}
+
+.skill-chip {
+  display: inline-block;
+  margin: 0.3rem 0.4rem 0.3rem 0;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: #eef3f8;
+  color: #1f2a37;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+
+  a {
+    text-decoration: none;
+  }
+}

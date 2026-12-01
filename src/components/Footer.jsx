@@ -20,8 +20,7 @@ const Footer = (props) => {
         using <i className="fab fa-react" />
         <p>
           <small className="text-muted">
-            Дата публикации визитки: Январь 2024, 
-            Москва
+            Python backend · Москва
           </small>
         </p>
       </Container>
