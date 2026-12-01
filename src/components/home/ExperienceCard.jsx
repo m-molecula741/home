@@ -7,17 +7,7 @@ const ExperienceCard = ({ data }) => {
         <div>
           <h3 className="h4 mb-1">{data.role}</h3>
           <p className="mb-0">
-            {data.companyUrl ? (
-              <a
-                href={data.companyUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                {data.company}
-              </a>
-            ) : (
-              data.company
-            )}
+            {data.company}
             {data.place ? (
               <span className="text-muted"> · {data.place}</span>
             ) : null}

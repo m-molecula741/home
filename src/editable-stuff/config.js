@@ -81,7 +81,6 @@ const experiences = {
     {
       role: "Python-разработчик",
       company: 'ООО «НСК»',
-      companyUrl: "https://nsc.media",
       place: "Москва",
       date: "Апрель 2023 — Август 2026",
       duration: "3 года 5 месяцев",
@@ -117,7 +116,6 @@ const experiences = {
     {
       role: "Python backend developer",
       company: "Gurtam",
-      companyUrl: "https://gurtam.com",
       date: "Июль 2021 — Август 2022",
       duration: "1 год 2 месяца",
       stack: "Python, PostgreSQL, Django, pytest, Docker",
