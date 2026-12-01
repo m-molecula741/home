@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/home/static/css/main.fe927caf.css",
-    "main.js": "/home/static/js/main.dc773a23.js",
+    "main.css": "/home/static/css/main.084a5847.css",
+    "main.js": "/home/static/js/main.2b4fd282.js",
     "static/js/787.4b24f717.chunk.js": "/home/static/js/787.4b24f717.chunk.js",
-    "static/media/maga.jpg": "/home/static/media/maga.0efa3d694bd549699e93.jpg",
+    "static/media/maga.jpg": "/home/static/media/maga.8e94e6ea59dfde29ff07.jpg",
     "index.html": "/home/index.html",
-    "main.fe927caf.css.map": "/home/static/css/main.fe927caf.css.map",
-    "main.dc773a23.js.map": "/home/static/js/main.dc773a23.js.map",
+    "main.084a5847.css.map": "/home/static/css/main.084a5847.css.map",
+    "main.2b4fd282.js.map": "/home/static/js/main.2b4fd282.js.map",
     "787.4b24f717.chunk.js.map": "/home/static/js/787.4b24f717.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.fe927caf.css",
-    "static/js/main.dc773a23.js"
+    "static/css/main.084a5847.css",
+    "static/js/main.2b4fd282.js"
   ]
 }
